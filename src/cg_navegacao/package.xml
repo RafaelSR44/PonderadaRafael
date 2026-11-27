@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>cg_navegacao</name>
+  <version>1.0.0</version>
+  <description>
+    Navegação autônoma no Culling Games: Parte 1 (rota ótima com A* usando o mapa)
+    e Parte 2 (mapeamento por exploração de fronteiras usando só os sensores).
+  </description>
+  <maintainer email="todo@todo.todo">Rafael Santana Rodrigues</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>cg_interfaces</depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-pygame</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

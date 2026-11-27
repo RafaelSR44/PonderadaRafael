@@ -1,0 +1,3 @@
+# A imagem só precisa da pasta docker/; o código entra no container por volume.
+*
+!docker/

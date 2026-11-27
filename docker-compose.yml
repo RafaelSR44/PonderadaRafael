@@ -1,0 +1,46 @@
+# Container Ubuntu 24.04 + ROS 2 Jazzy + pygame, executado no Docker do WSL 2.
+#
+#   docker compose up -d --build     # constrói a imagem e sobe o container
+#   docker compose exec ros bash     # abre um terminal dentro do container
+#
+# A janela do pygame é exibida no Windows através do WSLg (X11 em /mnt/wslg).
+name: culling_games
+
+services:
+  ros:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: culling-games:jazzy
+    container_name: culling_games
+    # O WSL desliga a distro quando fica ociosa; assim o container volta sozinho
+    # quando o Docker iniciar de novo.
+    restart: unless-stopped
+    init: true
+    stdin_open: true
+    tty: true
+    shm_size: 512mb
+    working_dir: /ws
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-wayland-0}
+      XDG_RUNTIME_DIR: /mnt/wslg/runtime-dir
+      SDL_VIDEODRIVER: x11
+      SDL_AUDIODRIVER: dummy
+      ROS_DOMAIN_ID: 0
+    volumes:
+      # Código-fonte do repositório (editável pelo Windows)
+      - .:/ws
+      # WSLg: servidor gráfico do Windows para a janela do pygame
+      - /mnt/wslg:/mnt/wslg
+      - /mnt/wslg/.X11-unix:/tmp/.X11-unix
+      # Artefatos de compilação ficam em volumes Docker (rápidos e fora do OneDrive)
+      - cg_build:/ws/build
+      - cg_install:/ws/install
+      - cg_log:/ws/log
+    command: sleep infinity
+
+volumes:
+  cg_build:
+  cg_install:
+  cg_log:

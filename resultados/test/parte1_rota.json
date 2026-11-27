@@ -1,0 +1,180 @@
+{
+  "parte": 1,
+  "mapa": "test.csv",
+  "dimensoes": [
+    29,
+    29
+  ],
+  "inicio": [
+    1,
+    1
+  ],
+  "alvo": [
+    13,
+    14
+  ],
+  "algoritmo": "astar",
+  "custo": 25,
+  "direcoes": [
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "down",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right",
+    "right"
+  ],
+  "caminho": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      13,
+      3
+    ],
+    [
+      13,
+      4
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      13,
+      8
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      13,
+      14
+    ]
+  ],
+  "comparacao": [
+    {
+      "algoritmo": "BFS",
+      "custo": 25,
+      "nos_expandidos": 339,
+      "tempo_ms": 0.506
+    },
+    {
+      "algoritmo": "Dijkstra",
+      "custo": 25,
+      "nos_expandidos": 339,
+      "tempo_ms": 0.624
+    },
+    {
+      "algoritmo": "A*",
+      "custo": 25,
+      "nos_expandidos": 26,
+      "tempo_ms": 0.08
+    }
+  ],
+  "execucao": {
+    "movimentos": 25,
+    "posicao_final": [
+      13,
+      14
+    ],
+    "alvo_alcancado": true,
+    "duracao_s": 7.61
+  }
+}
